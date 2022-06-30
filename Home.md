@@ -77,18 +77,10 @@ const engine = new Engine({
 // Register the http plugin.
 engine.use(new HttpPlugin({
 	port: 80,
-	static: String(process.env.VITE_ENV) === 'production' || Registry.get('turbo.mode') === 'production' ? [
+	static: Registry.get('turbo.mode') === 'production' ? [
 		{ folder: resolve(process.cwd(), './web/dist/client/assets'), pathname: '/assets' },
 		{ folder: resolve(process.cwd(), './web/dist/client/'), pathname: '/' },
 	] : undefined,
-	security: {
-		disablePoweredBy: true,
-		enableHelmet: true,
-		helmetOptions: {
-			contentSecurityPolicy: false,
-			nocache: false,
-		},
-	},
 }));
 
 // Register the Vite plugin.
